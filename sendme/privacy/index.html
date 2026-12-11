@@ -67,6 +67,12 @@
   <li>Системные уведомления: сервер присылает в отдельный чат предупреждения администрации, сообщения о заморозке, а владельцу ещё и о состоянии сервера. Этот чат не зашифрован сквозным шифрованием, писать в него нельзя. Он есть у каждого и не удаляется, его можно только скрыть.</li>
   <li>«Доставлять тихо»: выбор хранится на сервере в настройках уведомлений вашего аккаунта, чтобы сервер не отправлял уведомления из этого чата. Скрытие системного чата хранится только на iPhone.</li>
 </ul>
+<h2>Звонки</h2>
+<ul>
+  <li>Звонки идут через сервер звонков SendMe на нашем сервере, напрямую телефоны не соединяются, поэтому собеседники не видят IP-адреса друг друга. Голос защищён сквозным шифрованием: ключ звонка создаётся на iPhone звонящего и передаётся собеседнику внутри зашифрованного сообщения, сервер его не знает. Звонки не записываются.</li>
+  <li>Сервер SendMe видит служебные сведения о звонке: в каком чате, кто участвовал, когда начался и закончился. Эти отметки хранятся в чате, как и сообщения, и стираются вместе с ним.</li>
+  <li>Входящий звонок показывается системным экраном звонков iPhone. Поэтому звонки SendMe появляются в «Недавних» приложения Телефон: эта история хранится на iPhone по правилам Apple. Микрофон используется только во время звонка.</li>
+</ul>
 <h2>Удаление данных</h2>
 <ul>
   <li>Удалённое сообщение и удалённый чат стираются с сервера, в том числе файлы, и не сохраняются в резервных копиях дольше двух дней.</li>
@@ -126,6 +132,12 @@
   <li>The name and text in a notification are added on the iPhone itself: it gets the message from the server and decrypts it. You can turn off showing the name and text in SendMe settings.</li>
   <li>System notifications: the server sends warnings from the administration and freeze notices to a separate chat, and the owner also gets server status messages there. This chat is not end-to-end encrypted and you can't write to it. Everyone has it and it can't be deleted, only hidden.</li>
   <li>“Deliver quietly”: the choice is kept on the server in your account's notification settings so the server sends no notifications from that chat. Hiding the system chat is kept only on the iPhone.</li>
+</ul>
+<h2>Calls</h2>
+<ul>
+  <li>Calls go through the SendMe call server on our server; phones don't connect directly, so the people on a call don't see each other's IP addresses. Voice is end-to-end encrypted: the call key is made on the caller's iPhone and sent to the other person inside an encrypted message, the server doesn't know it. Calls are not recorded.</li>
+  <li>The SendMe server sees service details of a call: which chat, who took part, when it started and ended. These records are kept in the chat like messages and are erased with it.</li>
+  <li>An incoming call is shown on the iPhone's system call screen, so SendMe calls appear in Recents of the Phone app; that history is kept on the iPhone under Apple's rules. The microphone is used only during a call.</li>
 </ul>
 <h2>Deleting data</h2>
 <ul>
