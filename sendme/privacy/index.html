@@ -71,6 +71,7 @@
 <ul>
   <li>Звонки идут через сервер звонков SendMe на нашем сервере, напрямую телефоны не соединяются, поэтому собеседники не видят IP-адреса друг друга. Голос защищён сквозным шифрованием: ключ звонка создаётся на iPhone звонящего и передаётся собеседнику внутри зашифрованного сообщения, сервер его не знает. Звонки не записываются.</li>
   <li>Сервер SendMe видит служебные сведения о звонке: в каком чате, кто участвовал, когда начался и закончился. Эти отметки хранятся в чате, как и сообщения, и стираются вместе с ним.</li>
+  <li>Чтобы входящий звонил, даже когда приложение закрыто, сервер SendMe в момент звонка узнаёт, кто кому звонит, и отправляет телефону собеседника звонковый пуш через Apple. В пуше только чат, имя звонящего и вид звонка, без ключа и содержания. Это нигде не записывается. Сервер хранит только адрес вашего телефона для таких пушей: он стирается при выходе из аккаунта и при его удалении.</li>
   <li>Входящий звонок показывается системным экраном звонков iPhone. Поэтому звонки SendMe появляются в «Недавних» приложения Телефон: эта история хранится на iPhone по правилам Apple. Микрофон используется только во время звонка.</li>
   <li>Камера используется только во время видеозвонка и только когда вы её включили. Видео шифруется так же, как голос, и не записывается.</li>
 </ul>
@@ -138,6 +139,7 @@
 <ul>
   <li>Calls go through the SendMe call server on our server; phones don't connect directly, so the people on a call don't see each other's IP addresses. Voice is end-to-end encrypted: the call key is made on the caller's iPhone and sent to the other person inside an encrypted message, the server doesn't know it. Calls are not recorded.</li>
   <li>The SendMe server sees service details of a call: which chat, who took part, when it started and ended. These records are kept in the chat like messages and are erased with it.</li>
+  <li>So that an incoming call rings even when the app is closed, at the moment of a call the SendMe server learns who is calling whom and sends the other phone a call push through Apple. The push carries only the chat, the caller's name and the kind of call, no key and no content. None of this is written down. The server keeps only your phone's address for such pushes: it is erased when you sign out or delete the account.</li>
   <li>An incoming call is shown on the iPhone's system call screen, so SendMe calls appear in Recents of the Phone app; that history is kept on the iPhone under Apple's rules. The microphone is used only during a call.</li>
   <li>The camera is used only during a video call and only when you turn it on. Video is encrypted like voice and is not recorded.</li>
 </ul>
