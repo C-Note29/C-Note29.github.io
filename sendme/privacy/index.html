@@ -36,7 +36,7 @@
 <ul>
   <li>Аккаунт: ник, имя, фамилия (по желанию), пароль (в защищённом виде), номер телефона, день рождения и год (по желанию).</li>
   <li>Сообщения, фото, видео и файлы в чатах между людьми: хранятся на сервере только в зашифрованном виде, сервер не может их прочитать.</li>
-  <li>Без сквозного шифрования на сервере хранятся: имена, фото профилей, названия групп, состав чатов, время сообщений, отметки о прочтении, реакции и служебный чат «Сервер SendMe».</li>
+  <li>Без сквозного шифрования на сервере хранятся: имена, фото профилей, названия групп, состав чатов, время сообщений, отметки о прочтении, реакции и служебный чат «Системные уведомления».</li>
   <li>Устройства: список ваших устройств для входа, их IP-адреса, время последней активности и ключ уведомлений Apple. IP-адреса попадают и в технические журналы сервера, старые записи журналов стираются.</li>
   <li>Статус активности: собеседники видят, когда вы были в сети. Точное время можно скрыть: Настройки, Конфиденциальность.</li>
   <li>«Поделиться» из других приложений отправляет сообщение прямо из окна SendMe. Копии файлов на время отправки лежат на iPhone и сразу удаляются. Для этого окна на iPhone хранится список ваших чатов с названиями и маленькими фото, он стирается при выходе из аккаунта. На сервер попадает только то, что вы отправили.</li>
@@ -54,7 +54,7 @@
 <h2>Контакты и номер телефона</h2>
 <ul>
   <li>Доступ к телефонной книге нужен только для показа знакомых в SendMe и включается вами.</li>
-  <li>Модерация: по жалобе администрация может отправить предупреждение от имени «Сервер SendMe» или заморозить аккаунт на время (1, 3, 7, 30 дней или до решения). Замороженный аккаунт не может пользоваться SendMe, данные при этом не удаляются. Срок заморозки хранится на сервере и стирается, когда она заканчивается.</li>
+  <li>Модерация: по жалобе администрация может отправить предупреждение от имени «Системные уведомления» или заморозить аккаунт на время (1, 3, 7, 30 дней или до решения). Замороженный аккаунт не может пользоваться SendMe, данные при этом не удаляются. Срок заморозки хранится на сервере и стирается, когда она заканчивается.</li>
   <li>Блокировка: список заблокированных и время блокировки хранятся в данных вашего аккаунта на сервере. Сервер SendMe также знает, кого и в какие периоды вы блокировали (без содержания сообщений): только для того, чтобы у заблокированного человека его сообщения за это время навсегда оставались непрочитанными. Он не узнаёт, что вы его заблокировали. Сообщения, присланные за время блокировки, на вашем iPhone не показываются никогда, даже после разблокировки. Прежняя переписка остаётся. При удалении аккаунта эти записи стираются.</li>
   <li>Новые контакты: если уведомление о них включено, iPhone время от времени, пока SendMe открыт, сверяет номера из телефонной книги с базой SendMe так же, как при поиске. Номера не сохраняются на сервере, список найденных хранится только на iPhone.</li>
   <li>По номеру вас находят те, кто его знает. Это включено сразу после регистрации, выключить можно в профиле.</li>
@@ -64,6 +64,8 @@
 <ul>
   <li>Уведомления доставляются через сервис Apple (APNs). Через него проходит только сигнал о новом сообщении, без имени отправителя и текста.</li>
   <li>Имя и текст в уведомлении появляются на самом iPhone: он сам получает сообщение с сервера и расшифровывает его. Показ имени и текста можно выключить в настройках SendMe.</li>
+  <li>Системные уведомления: сервер присылает в отдельный чат предупреждения администрации, сообщения о заморозке, а владельцу ещё и о состоянии сервера. Этот чат не зашифрован сквозным шифрованием, писать в него нельзя. Он есть у каждого и не удаляется, его можно только скрыть.</li>
+  <li>«Доставлять тихо»: выбор хранится на сервере в настройках уведомлений вашего аккаунта, чтобы сервер не отправлял уведомления из этого чата. Скрытие системного чата хранится только на iPhone.</li>
 </ul>
 <h2>Удаление данных</h2>
 <ul>
@@ -93,7 +95,7 @@
 <ul>
   <li>Account: username, first name, last name (optional), password (stored in a protected form), phone number, birthday and birth year (optional).</li>
   <li>Messages, photos, videos and files in chats between people: stored on the server only in encrypted form, the server can&#x27;t read them.</li>
-  <li>Stored on the server without end-to-end encryption: names, profile photos, group names, chat members, message times, read receipts, reactions and the service chat “Сервер SendMe”.</li>
+  <li>Stored on the server without end-to-end encryption: names, profile photos, group names, chat members, message times, read receipts, reactions and the service chat “System notifications”.</li>
   <li>Devices: the list of devices you use to sign in, their IP addresses, the time of last activity and the Apple notification key. IP addresses also get into the server&#x27;s technical logs, and old log entries are erased.</li>
   <li>Activity status: people you chat with can see when you were last online. You can hide the exact time in Settings, Privacy.</li>
   <li>Sharing from other apps sends the message right from the SendMe window. Copies of the files stay on the iPhone only while sending and are deleted at once. For this window the iPhone keeps a list of your chats with names and small photos; it is erased when you sign out. Only what you send goes to the server.</li>
@@ -111,7 +113,7 @@
 <h2>Contacts and phone number</h2>
 <ul>
   <li>Access to your contacts is only used to show people you know in SendMe, and only you can turn it on.</li>
-  <li>Moderation: after a report, the administration may send a warning from "SendMe Server" or freeze an account for a while (1, 3, 7 or 30 days, or until further notice). A frozen account can't use SendMe, and its data isn't deleted. The freeze end date is kept on the server and erased when the freeze ends.</li>
+  <li>Moderation: after a report, the administration may send a warning from “System notifications” or freeze an account for a while (1, 3, 7 or 30 days, or until further notice). A frozen account can't use SendMe, and its data isn't deleted. The freeze end date is kept on the server and erased when the freeze ends.</li>
   <li>Blocking: the list of people you blocked and when is kept in your account's data on the server. The SendMe server also knows whom you blocked and for which periods (no message content): only so that the blocked person's messages from that time stay unread on their side for good. They aren't told that you blocked them. Messages sent while blocked are never shown on your iPhone, even after you unblock. Your earlier conversation stays. These records are erased when an account is deleted.</li>
   <li>New contacts: if this notification is on, the iPhone checks the numbers in your address book against SendMe from time to time while the app is open, the same way as search does. The numbers aren't stored on the server, and the list of people found is kept only on the iPhone.</li>
   <li>People who know your number can find you by it. This is on right after sign-up, and you can turn it off in your profile.</li>
@@ -121,6 +123,8 @@
 <ul>
   <li>Notifications are delivered through Apple&#x27;s service (APNs). Only a signal about a new message passes through it, without the sender&#x27;s name or the text.</li>
   <li>The name and text in a notification are added on the iPhone itself: it gets the message from the server and decrypts it. You can turn off showing the name and text in SendMe settings.</li>
+  <li>System notifications: the server sends warnings from the administration and freeze notices to a separate chat, and the owner also gets server status messages there. This chat is not end-to-end encrypted and you can't write to it. Everyone has it and it can't be deleted, only hidden.</li>
+  <li>“Deliver quietly”: the choice is kept on the server in your account's notification settings so the server sends no notifications from that chat. Hiding the system chat is kept only on the iPhone.</li>
 </ul>
 <h2>Deleting data</h2>
 <ul>
