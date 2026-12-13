@@ -94,6 +94,7 @@
   <li>Сквозное шифрование сообщений, защищённое соединение с сервером, код-пароль и биометрия для входа.</li>
   <li>Ключи доступа (passkey): закрытая часть ключа хранится только в вашей Связке ключей iCloud. На сервере SendMe лежат открытая часть, название устройства, дата создания и последнего входа. Ключ удаляется в Настройках, Конфиденциальность, Ключи доступа, а все ключи стираются вместе с аккаунтом.</li>
   <li>Вход по QR-коду: ключ восстановления, оформление и черновики передаются с телефона на телефон зашифрованными так, что открыть их может только новый телефон; секрет для этого есть только в самом коде. Сервер пересылает их, держит не дольше трёх минут и не записывает. В разделе «Устройства» видны названия моделей и время последней активности ваших устройств: сервер хранит их, пока устройство подключено.</li>
+  <li>Когда в аккаунт входят на новом устройстве, в «Системные уведомления» приходит сообщение: модель устройства, время, город и страна. Город и страна определяются по IP-адресу на самом нашем сервере по базе DB-IP, адрес никуда не передаётся. Сервер хранит последний IP-адрес подключённых устройств и часовой пояс телефона, чтобы время было местным.</li>
   <li>Обновления приложения и сервера выпускаются по мере необходимости, изменения этой политики появляются здесь.</li>
 </ul>
 <p>Вопросы: <a href="mailto:zhenya.sharapov@gmail.com">zhenya.sharapov@gmail.com</a></p>
@@ -169,6 +170,7 @@
   <li>End-to-end encrypted messages, a secure connection to the server, and a passcode and biometrics to open the app.</li>
   <li>Passkeys: the private part of the key is kept only in your iCloud Keychain. The SendMe server keeps the public part, the device name, and the dates it was created and last used. You can delete a passkey in Settings, Privacy, Passkeys, and all of them are erased together with the account.</li>
   <li>Signing in by QR code: the recovery key, the look of chats and unsent drafts go from phone to phone encrypted so that only the new phone can open them; the secret needed for that exists only in the code itself. The server passes them on, keeps them for no more than three minutes and does not record them. The Devices section shows the model names and last activity of your devices: the server keeps them while a device is connected.</li>
+  <li>When someone signs in to the account on a new device, a message comes to System notifications: the device model, time, city and country. City and country are found from the IP address on our own server using the DB-IP database; the address is not passed to anyone. The server keeps the last IP address of connected devices and the phone's time zone, so the time shown is local.</li>
   <li>App and server updates are released when needed, and changes to this policy appear here.</li>
 </ul>
 <p>Questions: <a href="mailto:zhenya.sharapov@gmail.com">zhenya.sharapov@gmail.com</a></p>
