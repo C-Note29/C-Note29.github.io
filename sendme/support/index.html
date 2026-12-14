@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SendMe Messenger - Support</title>
+<style>
+body{font:16px/1.55 -apple-system,system-ui,sans-serif;max-width:720px;margin:0 auto;padding:24px;color:#1c1c1e}
+h1{font-size:26px}h2{font-size:18px;margin-top:28px}
+.lang{display:none}.lang.on{display:block}
+a{color:#0a84ff}nav a{margin-right:12px}
+@media(prefers-color-scheme:dark){body{background:#000;color:#f2f2f7}}
+</style>
+</head>
+<body>
+<nav><a href="#en">English</a><a href="#ru">Русский</a></nav>
+
+<div class="lang" id="en">
+<h1>SendMe Messenger - Support</h1>
+<p>SendMe Messenger is a private messenger for family and friends: chats, groups, photos, files, voice and video calls.</p>
+<h2>Contact</h2>
+<p>Email: <a href="mailto:zhenya.sharapov@gmail.com">zhenya.sharapov@gmail.com</a>. We usually answer within a few days.</p>
+<h2>Common questions</h2>
+<p><b>How do I get an account?</b> Send a registration request in the app. It is approved manually by the administrator.</p>
+<p><b>I forgot my password.</b> Tap "Forgot password?" on the login screen. The request is reviewed by an administrator.</p>
+<p><b>How do I move to a new phone?</b> Settings - Devices: link the new device with a QR code. The old phone stays signed in until you sign it out.</p>
+<p><b>How do I delete my account and data?</b> Settings - delete account. Deleted chats and messages are removed from the server.</p>
+<p><a href="../privacy/">Privacy policy</a></p>
+</div>
+
+<div class="lang" id="ru">
+<h1>SendMe Messenger - поддержка</h1>
+<p>SendMe Messenger - закрытый мессенджер для семьи и друзей: чаты, группы, фото, файлы, голосовые и видеозвонки.</p>
+<h2>Связаться</h2>
+<p>Почта: <a href="mailto:zhenya.sharapov@gmail.com">zhenya.sharapov@gmail.com</a>. Обычно отвечаем в течение нескольких дней.</p>
+<h2>Частые вопросы</h2>
+<p><b>Как получить аккаунт?</b> Отправьте заявку на регистрацию в приложении. Её вручную одобряет администратор.</p>
+<p><b>Забыл пароль.</b> Нажмите "Забыли пароль?" на экране входа. Запрос рассматривает администратор.</p>
+<p><b>Как перейти на новый телефон?</b> Настройки - Устройства: привяжите новое устройство по QR-коду. Старый телефон остаётся в аккаунте, пока вы с него не выйдете.</p>
+<p><b>Как удалить аккаунт и данные?</b> Настройки - удалить аккаунт. Удалённые чаты и сообщения стираются с сервера.</p>
+<p><a href="../privacy/#ru">Политика конфиденциальности</a></p>
+</div>
+<script>
+var l=(location.hash||'').replace('#','');if(l!=='ru'&&l!=='en')l=(navigator.language||'en').indexOf('ru')==0?'ru':'en';
+function show(x){document.getElementById('en').className='lang'+(x=='en'?' on':'');document.getElementById('ru').className='lang'+(x=='ru'?' on':'')}
+show(l);addEventListener('hashchange',function(){show(location.hash.slice(1))});
+</script>
+</body>
+</html>
