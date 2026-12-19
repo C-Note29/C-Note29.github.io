@@ -38,7 +38,7 @@
   <li>Сообщения, фото, видео, голосовые сообщения, кружки и файлы в чатах между людьми: хранятся на сервере только в зашифрованном виде, сервер не может их прочитать.</li>
   <li>Без сквозного шифрования на сервере хранятся: имена, фото профилей, названия групп, состав чатов, время сообщений, отметки о прочтении и прослушивании, реакции и служебный чат «Системные уведомления».</li>
   <li>Фото профиля: когда вы заменяете или удаляете фото, прежний файл стирается с сервера.</li>
-  <li>Устройства: список ваших устройств для входа, их IP-адреса, время последней активности и ключ уведомлений Apple. IP-адреса попадают и в технические журналы сервера, старые записи журналов стираются.</li>
+  <li>Устройства: список ваших устройств для входа, их IP-адреса, время последней активности и ключ уведомлений Apple или Google. IP-адреса попадают и в технические журналы сервера, старые записи журналов стираются.</li>
   <li>Статус активности: собеседники видят, когда вы были в сети. Точное время можно скрыть: Настройки, Конфиденциальность.</li>
   <li>Зелёный кружок у аватарки в списке чатов показывает, что человек сейчас в сети. Приложение только спрашивает об этом сервер, ничего нового о вас не сохраняется.</li>
   <li>QR-код профиля: содержит только ваш ник. Он создаётся на iPhone и нигде не хранится, кто его отсканирует, тот откроет ваш профиль в SendMe.</li>
@@ -79,6 +79,7 @@
 <ul>
   <li>Уведомления доставляются через сервис Apple (APNs). Через него проходит только сигнал о новом сообщении, без имени отправителя и текста.</li>
   <li>Имя и текст в уведомлении появляются на самом iPhone: он сам получает сообщение с сервера и расшифровывает его. Показ имени и текста можно выключить в настройках SendMe.</li>
+  <li>На Android уведомления доставляются через сервис Google (Firebase Cloud Messaging). Через него проходят только служебные данные: номера чата и сообщения, число непрочитанных и ключ уведомлений телефона, без имени отправителя и текста. Для этого Firebase создаёт на телефоне служебный идентификатор установки приложения. Имя и текст появляются на самом телефоне: приложение получает сообщение с сервера и расшифровывает его.</li>
   <li>Системные уведомления: сервер присылает в отдельный чат предупреждения администрации, сообщения о заморозке, важные объявления владельца всем пользователям, а владельцу ещё и о состоянии сервера. Этот чат не зашифрован сквозным шифрованием, писать в него нельзя. Он есть у каждого и не удаляется, его можно только скрыть.</li>
   <li>Объявления всем: их текст, время отправки и число получателей сервер хранит в списке отправленных, который видит только владелец.</li>
   <li>Версия приложения: при запуске приложение сообщает серверу платформу (iPhone или Android) и номер сборки. Сервер хранит последний номер для аккаунта, чтобы после обновления прислать в «Системные уведомления» список изменений. Запись стирается вместе с аккаунтом.</li>
@@ -89,6 +90,7 @@
   <li>Звонки идут через сервер звонков SendMe на нашем сервере, напрямую телефоны не соединяются, поэтому собеседники не видят IP-адреса друг друга. Голос защищён сквозным шифрованием: ключ звонка создаётся на iPhone звонящего и передаётся собеседнику внутри зашифрованного сообщения, сервер его не знает. Звонки не записываются.</li>
   <li>Сервер SendMe видит служебные сведения о звонке: в каком чате, кто участвовал, когда начался и закончился, был ли он отклонён. Эти отметки хранятся в чате, как и сообщения, и стираются вместе с ним.</li>
   <li>Чтобы входящий звонил, даже когда приложение закрыто, сервер SendMe в момент звонка узнаёт, кто кому звонит, и отправляет телефону собеседника звонковый пуш через Apple. В пуше только чат, имя звонящего и вид звонка, без ключа и содержания. Это нигде не записывается. Сервер хранит только адрес вашего телефона для таких пушей: он стирается при выходе из аккаунта и при его удалении.</li>
+  <li>На Android входящий звонок приходит так же, как уведомление о сообщении, через Google, отдельный адрес телефона для звонков не хранится. Микрофон и камера используются только во время звонка и записи голосового сообщения.</li>
   <li>Список «Мои контакты» хранится в настройках вашего аккаунта на сервере, чтобы он был на всех ваших устройствах. Другие люди его не видят, и человек не узнаёт, что вы добавили его в контакты. При удалении аккаунта список удаляется вместе с ним.</li>
   <li>Журнал во вкладке «Звонки» хранится только на этом iPhone и на сервер не попадает. В нём остаются звонки за последние 7 дней, более старые записи стираются; строки о звонках в чатах остаются. Из него можно удалить любую запись или очистить его целиком.</li>
   <li>Входящий звонок показывается системным экраном звонков iPhone. Поэтому звонки SendMe появляются в «Недавних» приложения Телефон: эта история хранится на iPhone по правилам Apple. Микрофон используется только во время звонка и пока вы записываете голосовое сообщение или кружок, камера только во время видеозвонка, записи кружка и чтения QR-кода.</li>
@@ -119,7 +121,7 @@
   <li>Что обрабатывается: имя, фамилия, ник, номер телефона, пароль (только в защищённом виде), по желанию фото и день рождения; сообщения и файлы (зашифрованы, сервер их не читает); названия чатов, участники, время сообщений; устройства, их IP-адреса, город и страна входа, ключ уведомлений; жалобы и блокировки.</li>
   <li>Зачем: вход в аккаунт, доставка сообщений и звонков, защита аккаунта и модерация. Без рекламы, аналитики и продажи данных.</li>
   <li>Основание: ваше согласие. Вы даёте его, когда отправляете заявку на регистрацию.</li>
-  <li>Передача: уведомления идут через Apple без текста сообщений. Другим лицам и сервисам данные не передаются, кроме случаев, предусмотренных законом, и описанных в этой политике.</li>
+  <li>Передача: уведомления идут через Apple, а на Android через Google, без текста сообщений. Другим лицам и сервисам данные не передаются, кроме случаев, предусмотренных законом, и описанных в этой политике.</li>
   <li>Срок: пока существует аккаунт. Старые записи с IP-адресами стираются, файлы из чатов, кроме Избранного, удаляются через год, удалённое остаётся в резервных копиях не дольше двух дней.</li>
   <li>Ваши права: узнать, какие данные о вас хранятся, исправить и удалить их, отозвать согласие. Напишите на zhenya.sharapov@gmail.com или удалите аккаунт в приложении: Настройки, Конфиденциальность, Удалить аккаунт.</li>
 </ul>
@@ -140,7 +142,7 @@
   <li>Messages, photos, videos, voice messages, video messages and files in chats between people: stored on the server only encrypted, the server cannot read them.</li>
   <li>Stored on the server without end-to-end encryption: names, profile photos, group names, chat members, message times, read and played receipts, reactions and the service chat “System notifications”.</li>
   <li>Profile photo: when you replace or delete your photo, the old file is erased from the server.</li>
-  <li>Devices: the list of devices you use to sign in, their IP addresses, the time of last activity and the Apple notification key. IP addresses also get into the server's technical logs, and old log entries are erased.</li>
+  <li>Devices: the list of devices you use to sign in, their IP addresses, the time of last activity and the Apple or Google notification key. IP addresses also get into the server's technical logs, and old log entries are erased.</li>
   <li>Activity status: people you chat with can see when you were last online. You can hide the exact time in Settings, Privacy.</li>
   <li>A green dot on a picture in the chat list shows that the person is online now. The app only asks the server about it, nothing new about you is stored.</li>
   <li>Profile QR code: contains only your nick. It is made on the iPhone and stored nowhere; whoever scans it opens your profile in SendMe.</li>
@@ -181,6 +183,7 @@
 <ul>
   <li>Notifications are delivered through Apple's service (APNs). Only a signal about a new message passes through it, without the sender's name or the text.</li>
   <li>The name and text in a notification are added on the iPhone itself: it gets the message from the server and decrypts it. You can turn off showing the name and text in SendMe settings.</li>
+  <li>On Android notifications are delivered through Google&#x27;s service (Firebase Cloud Messaging). Only technical data passes through it: the identifiers of the chat and the message, the number of unread messages and the phone&#x27;s notification key, without the sender&#x27;s name or the text. For this Firebase creates a technical identifier of the app installation on the phone. The name and the text appear on the phone itself: the app gets the message from the server and decrypts it.</li>
   <li>System notifications: the server sends warnings from the administration, freeze notices and the owner's important announcements to everyone to a separate chat, and the owner also gets server status messages there. This chat is not end-to-end encrypted and you can't write to it. Everyone has it and it can't be deleted, only hidden.</li>
   <li>Announcements to everyone: the server keeps their text, the time sent and the number of recipients in a list of sent messages that only the owner sees.</li>
   <li>App version: at launch the app tells the server the platform (iPhone or Android) and the build number. The server keeps the latest number for the account, so that after an update it can send the list of changes to System notifications. The record is erased together with the account.</li>
@@ -191,6 +194,7 @@
   <li>Calls go through the SendMe call server on our server; phones don't connect directly, so the people on a call don't see each other's IP addresses. Voice is end-to-end encrypted: the call key is made on the caller's iPhone and sent to the other person inside an encrypted message, the server doesn't know it. Calls are not recorded.</li>
   <li>The SendMe server sees service details of a call: which chat, who took part, when it started and ended, whether it was declined. These records are kept in the chat like messages and are erased with it.</li>
   <li>So that an incoming call rings even when the app is closed, at the moment of a call the SendMe server learns who is calling whom and sends the other phone a call push through Apple. The push carries only the chat, the caller's name and the kind of call, no key and no content. None of this is written down. The server keeps only your phone's address for such pushes: it is erased when you sign out or delete the account.</li>
+  <li>On Android an incoming call arrives the same way as a message notification, through Google, and no separate phone address is kept for calls. The microphone and camera are used only during a call and while recording a voice message.</li>
   <li>Your contact list is kept in your account settings on the server so it is on all your devices. Other people can't see it, and a person isn't told that you added them. When the account is deleted, the list goes with it.</li>
   <li>The log in the Calls tab is kept only on this iPhone and never reaches the server. It keeps the calls of the last 7 days, older entries are erased; the call lines in chats stay. You can delete any entry or clear it entirely.</li>
   <li>An incoming call is shown on the iPhone's system call screen, so SendMe calls appear in Recents of the Phone app; that history is kept on the iPhone under Apple's rules. The microphone is used only during a call and while you record a voice or video message, the camera only during a video call, while you record a video message and to read a QR code.</li>
@@ -221,7 +225,7 @@
   <li>What is processed: first and last name, username, phone number, password (only in protected form), optionally a photo and date of birth; messages and files (encrypted, the server cannot read them); chat names, members, message times; devices, their IP addresses, city and country of sign-in, the notification key; reports and blocks.</li>
   <li>Why: signing in, delivering messages and calls, protecting the account and moderation. No ads, analytics or sale of data.</li>
   <li>Legal basis: your consent. You give it when you send a registration request.</li>
-  <li>Sharing: notifications go through Apple without the text of messages. Data is not passed to other people or services, except where the law requires it and as described in this policy.</li>
+  <li>Sharing: notifications go through Apple, and on Android through Google, without the text of messages. Data is not passed to other people or services, except where the law requires it and as described in this policy.</li>
   <li>How long: while the account exists. Old records with IP addresses are erased, files from chats, except Saved Messages, are deleted after a year, deleted data stays in backups for no more than two days.</li>
   <li>Your rights: to learn what data about you is stored, to correct and delete it, to withdraw consent. Write to zhenya.sharapov@gmail.com or delete the account in the app: Settings, Privacy, Delete account.</li>
 </ul>
