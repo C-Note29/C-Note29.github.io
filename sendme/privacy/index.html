@@ -37,7 +37,7 @@
   <li>Аккаунт: ник, имя, фамилия (по желанию), пароль (в защищённом виде), номер телефона, день рождения и год (по желанию).</li>
   <li>Сообщения, фото, видео, голосовые сообщения, кружки и файлы в чатах между людьми: хранятся на сервере только в зашифрованном виде, сервер не может их прочитать.</li>
   <li>Без сквозного шифрования на сервере хранятся: имена, фото профилей, названия групп, состав чатов, время сообщений, отметки о прочтении и прослушивании, реакции и служебный чат «Системные уведомления».</li>
-  <li>Фото профиля: когда вы заменяете или удаляете фото, прежний файл стирается с сервера.</li>
+  <li>Фото профиля: можно хранить несколько фото, их список лежит в профиле на сервере (его видят те, кто открывает ваш профиль) и в данных вашего аккаунта. Когда вы удаляете фото, его файл стирается с сервера.</li>
   <li>Устройства: список ваших устройств для входа, их IP-адреса, время последней активности и ключ уведомлений Apple или Google. IP-адреса попадают и в технические журналы сервера, старые записи журналов стираются.</li>
   <li>Статус активности: собеседники видят, когда вы были в сети. Точное время можно скрыть: Настройки, Конфиденциальность.</li>
   <li>Зелёный кружок у аватарки в списке чатов показывает, что человек сейчас в сети. Приложение только спрашивает об этом сервер, ничего нового о вас не сохраняется.</li>
@@ -79,6 +79,7 @@
 <h2>Уведомления</h2>
 <ul>
   <li>Уведомления доставляются через сервис Apple (APNs). Через него проходит только сигнал о новом сообщении, без имени отправителя и текста.</li>
+  <li>Фото в уведомлениях: если у человека в вашей телефонной книге есть фото, SendMe копирует его на iPhone в память приложения и показывает в уведомлении. Копии нигде кроме iPhone не хранятся и не отправляются, они стираются при выходе из аккаунта и когда вы закрываете доступ к контактам. Если фото в телефонной книге нет, берётся фото из SendMe или нарисованный силуэт. Имя и фото отправителя iPhone также передаёт системе (Siri и «Поделиться»), как это делают все мессенджеры, это происходит только на iPhone.</li>
   <li>Имя и текст в уведомлении появляются на самом iPhone: он сам получает сообщение с сервера и расшифровывает его. Показ имени и текста можно выключить в настройках SendMe.</li>
   <li>На Android уведомления доставляются через сервис Google (Firebase Cloud Messaging). Через него проходят только служебные данные: номера чата и сообщения, число непрочитанных и ключ уведомлений телефона, без имени отправителя и текста. Для этого Firebase создаёт на телефоне служебный идентификатор установки приложения. Имя и текст появляются на самом телефоне: приложение получает сообщение с сервера и расшифровывает его.</li>
   <li>Системные уведомления: сервер присылает в отдельный чат предупреждения администрации, сообщения о заморозке, важные объявления владельца всем пользователям, а владельцу ещё и о состоянии сервера. Этот чат не зашифрован сквозным шифрованием, писать в него нельзя. Он есть у каждого и не удаляется, его можно только скрыть.</li>
@@ -143,7 +144,7 @@
   <li>Account: username, first name, last name (optional), password (stored in a protected form), phone number, birthday and birth year (optional).</li>
   <li>Messages, photos, videos, voice messages, video messages and files in chats between people: stored on the server only encrypted, the server cannot read them.</li>
   <li>Stored on the server without end-to-end encryption: names, profile photos, group names, chat members, message times, read and played receipts, reactions and the service chat “System notifications”.</li>
-  <li>Profile photo: when you replace or delete your photo, the old file is erased from the server.</li>
+  <li>Profile photos: you can keep several photos, the list is stored in your profile on the server (seen by people who open your profile) and in your account data. When you delete a photo, its file is erased from the server.</li>
   <li>Devices: the list of devices you use to sign in, their IP addresses, the time of last activity and the Apple or Google notification key. IP addresses also get into the server's technical logs, and old log entries are erased.</li>
   <li>Activity status: people you chat with can see when you were last online. You can hide the exact time in Settings, Privacy.</li>
   <li>A green dot on a picture in the chat list shows that the person is online now. The app only asks the server about it, nothing new about you is stored.</li>
@@ -185,6 +186,7 @@
 <h2>Notifications</h2>
 <ul>
   <li>Notifications are delivered through Apple's service (APNs). Only a signal about a new message passes through it, without the sender's name or the text.</li>
+  <li>Photos in notifications: if a person in your address book has a photo, SendMe copies it into the app's memory on the iPhone and shows it in the notification. The copies are kept and sent nowhere else, and they are erased when you log out or turn off access to contacts. If there is no photo in the address book, the SendMe photo or a drawn silhouette is used. The iPhone also hands the sender's name and photo to the system (Siri and sharing suggestions), as all messengers do; this happens on the iPhone only.</li>
   <li>The name and text in a notification are added on the iPhone itself: it gets the message from the server and decrypts it. You can turn off showing the name and text in SendMe settings.</li>
   <li>On Android notifications are delivered through Google&#x27;s service (Firebase Cloud Messaging). Only technical data passes through it: the identifiers of the chat and the message, the number of unread messages and the phone&#x27;s notification key, without the sender&#x27;s name or the text. For this Firebase creates a technical identifier of the app installation on the phone. The name and the text appear on the phone itself: the app gets the message from the server and decrypts it.</li>
   <li>System notifications: the server sends warnings from the administration, freeze notices and the owner's important announcements to everyone to a separate chat, and the owner also gets server status messages there. This chat is not end-to-end encrypted and you can't write to it. Everyone has it and it can't be deleted, only hidden.</li>
